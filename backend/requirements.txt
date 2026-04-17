@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+wikipedia-api
+faiss-cpu
+langchain-community
+ollama
+langchain
+pydantic
