@@ -385,6 +385,15 @@ function App() {
               style={{ color: '#f97316', weight: 1, fillOpacity: 0.08 }}
             />
           )}
+
+          {zoomLevel >= 7 && statesData && (
+            <GeoJSON
+              key="states-overlay"
+              data={statesData}
+              style={{ color: '#3b82f6', weight: 2.5, fillOpacity: 0, fill: false }}
+              interactive={false}
+            />
+          )}
         </MapContainer>
       </div>
 

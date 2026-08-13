@@ -4,7 +4,7 @@ from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 import wikipediaapi
 from langchain_community.vectorstores import FAISS
-from langchain_community.embeddings import OllamaEmbeddings
+from langchain_ollama import OllamaEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 import ollama
 
@@ -125,7 +125,7 @@ async def ask_question(request: ChatRequest):
     vector_store = active_sessions[request.location]
     
     # 1. Search the RAM database for the most relevant chunks
-    docs = vector_store.similarity_search(request.question, k=50)
+    docs = vector_store.similarity_search(request.question, k=100)
     context = "\n\n".join([doc.page_content for doc in docs])
 
     # 2. Use the conversation history from frontend (with intro), or fall back to backend storage
